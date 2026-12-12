@@ -1,7 +1,7 @@
 {
-  "name": "Мой MSX",
+  "name": "MSX_TV_PRO",
   "version": "1.0.0",
-  "headline": "Мой MSX",
+  "headline": "MSX TV Pro",
   "menu": [
     { "type": "separator", "label": "Приложения" },
     {
