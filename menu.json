@@ -1,0 +1,97 @@
+{
+  "name": "Мой MSX",
+  "version": "1.0.0",
+  "headline": "Мой MSX",
+  "menu": [
+    { "type": "separator", "label": "Приложения" },
+    {
+      "id": "app_youtube", "icon": "play-circle", "label": "YouTube",
+      "data": {
+        "type": "list", "headline": "YouTube",
+        "template": { "type": "button", "layout": "0,0,4,2", "color": "msx-glass", "icon": "play-circle" },
+        "items": [
+          { "icon": "link", "label": "YouTube (TV-версия в браузере)", "action": "link:https://www.youtube.com/tv" },
+          { "icon": "play-circle", "label": "Видео по ID (плагин, пульт работает)", "playerLabel": "YouTube", "action": "video:plugin:http://msx.benzac.de/plugins/youtube.html?id=aqz-KE-bpKQ" }
+        ]
+      }
+    },
+    {
+      "id": "app_rutube", "icon": "movie", "label": "RuTube",
+      "data": {
+        "type": "list", "headline": "RuTube",
+        "template": { "type": "button", "layout": "0,0,4,2", "color": "msx-glass", "icon": "movie" },
+        "items": [
+          { "icon": "link", "label": "Открыть RuTube", "action": "link:https://rutube.ru" }
+        ]
+      }
+    },
+    {
+      "id": "app_vk", "icon": "movie", "label": "VK Видео",
+      "data": {
+        "type": "list", "headline": "VK Видео",
+        "template": { "type": "button", "layout": "0,0,4,2", "color": "msx-glass", "icon": "movie" },
+        "items": [
+          { "icon": "link", "label": "Открыть VK Видео", "action": "link:https://vkvideo.ru" }
+        ]
+      }
+    },
+    {
+      "id": "app_lampa", "icon": "movie", "label": "Lampa",
+      "data": {
+        "type": "list", "headline": "Lampa",
+        "template": { "type": "button", "layout": "0,0,4,2", "color": "msx-glass", "icon": "movie" },
+        "items": [
+          { "icon": "link", "label": "Открыть Lampa (https-зеркало)", "action": "link:https://bylampa.online" },
+          { "icon": "link", "label": "Открыть Lampa (основное зеркало)", "action": "link:http://lampa.mx" }
+        ]
+      }
+    },
+    { "type": "separator", "label": "ТВ" },
+    {
+      "id": "app_iptv", "icon": "tv", "label": "IPTV",
+      "data": {
+        "type": "list", "headline": "IPTV",
+        "template": { "type": "button", "layout": "0,0,4,2", "color": "msx-glass", "icon": "tv" },
+        "items": [
+          { "icon": "add-circle", "label": "Добавить плейлист по ссылке", "action": "content:request:interaction:http://msx.benzac.de/services/m3u.php?headline=IPTV&type=video&url={INPUT}|default|ru|Добавить IPTV-плейлист|||Вставьте полную ссылку на M3U|M3U-ссылка@http://msx.benzac.de/interaction/input.html" },
+          { "icon": "tv", "label": "Демо-плейлист (проверка плеера)", "action": "playlist:http://msx.benzac.de/services/m3u.php?type=video&url=http%3A%2F%2Fmsx.benzac.de%2Finfo%2Fdata%2Fm3u%2Fvideos.m3u" }
+        ]
+      }
+    },
+    { "type": "separator", "label": "Сервисы" },
+    {
+      "id": "menu_parsers", "icon": "rss-feed", "label": "XML-парсеры (MRSS)",
+      "data": {
+        "type": "list", "headline": "XML-парсеры",
+        "template": { "type": "button", "layout": "0,0,4,2", "color": "msx-glass", "icon": "rss-feed" },
+        "items": [
+          { "icon": "rss-feed", "label": "Демо XML-канал (MRSS)", "action": "content:request:interaction:https://msx.benzac.de/info/data/mrss/example.xml@http://msx.benzac.de/interaction/mrss.html" }
+        ]
+      }
+    },
+    { "type": "separator", "label": "Магазин" },
+    {
+      "id": "menu_store", "icon": "extension", "label": "Магазин приложений",
+      "data": {
+        "type": "list", "headline": "Магазин (смена портала)",
+        "template": { "type": "button", "layout": "0,0,4,2", "color": "msx-glass", "icon": "extension" },
+        "items": [
+          { "icon": "extension", "label": "APPFXML MSX STORE", "action": "start", "data": { "parameter": "msx.appfxml.com" } },
+          { "icon": "extension", "label": "NoName MSX Appstore", "action": "start", "data": { "parameter": "msx.nnmtv.pw" } },
+          { "icon": "home", "label": "Вернуться в мой портал", "action": "start", "data": { "parameter": "ВАШ-ЛОГИН.github.io" } }
+        ]
+      }
+    }
+  ],
+  "options": {
+    "type": "list",
+    "headline": "Править и добавить",
+    "template": { "type": "control", "layout": "0,0,12,1", "color": "msx-glass" },
+    "items": [
+      { "icon": "add-circle", "label": "Создать веб-приложение по ссылке", "action": "content:request:interaction:http://msx.benzac.de/services/input.php?input={INPUT}&type=action|default|ru|Создать веб-приложение|||Введите действие, например link:https://site.ru|link:@http://msx.benzac.de/interaction/input.html" },
+      { "icon": "rss-feed", "label": "XML-парсеры (MRSS)", "action": "content:request:interaction:https://msx.benzac.de/info/data/mrss/example.xml@http://msx.benzac.de/interaction/mrss.html" },
+      { "icon": "tv", "label": "Добавить свой IPTV-плейлист", "action": "content:request:interaction:http://msx.benzac.de/services/m3u.php?headline=IPTV&type=video&url={INPUT}|default|ru|Добавить IPTV-плейлист|||Вставьте полную ссылку на M3U|M3U-ссылка@http://msx.benzac.de/interaction/input.html" },
+      { "icon": "build", "label": "Править (все пункты — в файле menu.json)", "action": "info:Список приложений правится в файле menu.json на вашем хостинге" }
+    ]
+  }
+}
